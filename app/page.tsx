@@ -4,13 +4,13 @@ import { GithubIcon } from "@/components/github-icon"
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen flex flex-col">
       <Header />
 
       <main className="max-w-5xl mx-auto px-4 py-8 flex-1 w-full">
         {/* Hero Section */}
         <div className="text-center mb-12 mt-12">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl mb-4 bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text">
+          <h1 className="text-4xl font-medium tracking-tight sm:text-5xl mb-4 bg-linear-to-r from-foreground to-foreground/70 bg-clip-text">
             Git Rank
           </h1>
           <p className="text-muted-foreground max-w-xl mx-auto text-lg">
