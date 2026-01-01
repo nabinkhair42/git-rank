@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:committers.top)",
+      "Bash(pnpm dlx shadcn@latest add:*)",
+      "Bash(cat:*)",
+      "Bash(pnpm dev)",
+      "WebFetch(domain:localhost)",
+      "Bash(pnpm build:*)",
+      "Bash(taskkill:*)",
+      "Bash(npx kill-port:*)",
+      "WebSearch",
+      "Bash(pnpm add:*)",
+      "WebFetch(domain:api.github.com)",
+      "Bash(curl:*)",
+      "Bash(ls:*)",
+      "Bash(for page in 4 5 6 7 8 9 10)",
+      "Bash(do echo \"Page $page:\")",
+      "Bash(break)",
+      "Bash(done)"
+    ]
+  }
+}
