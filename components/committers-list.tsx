@@ -21,8 +21,9 @@ import {
 import { SortFilter } from "./sort-filter"
 import { CountryFilter } from "./country-filter"
 import { GithubIcon } from "./github-icon"
-import { X, Loader2 } from "lucide-react"
+import { X, Loader2, UserX, Users } from "lucide-react"
 import { useCommitters } from "@/hooks/use-committers"
+import { useDebounce } from "@/hooks/use-debounce"
 import { PER_PAGE } from "@/lib/constants"
 import { getPageNumbers } from "@/lib/pagination"
 
@@ -32,6 +33,7 @@ export function CommittersList() {
     loading,
     currentPage,
     totalPages,
+    totalCount,
     sortBy,
     country,
     searchResults,
@@ -44,19 +46,24 @@ export function CommittersList() {
   } = useCommitters()
 
   const [username, setUsername] = useState("")
+  const debouncedUsername = useDebounce(username, 400)
 
-  const handleUsernameSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && username.trim()) {
-      searchForUser(username.trim())
+  useEffect(() => {
+    if (debouncedUsername.trim()) {
+      searchForUser(debouncedUsername.trim())
+    } else if (debouncedUsername === "") {
+      clearSearch()
     }
-  }
+  }, [debouncedUsername])
 
   const handleClearSearch = () => {
     setUsername("")
     clearSearch()
   }
 
-  const displayCommitters = searchResults.length > 0 ? searchResults : committers
+  const displayCommitters = searchResults.length > 0
+    ? searchResults.map((u, i) => ({ ...u, rank: i + 1 }))
+    : committers
   const isLoading = loading || searchLoading
   const hasSearchResults = searchResults.length > 0
 
@@ -74,10 +81,9 @@ export function CommittersList() {
             )}
           </InputGroupAddon>
           <InputGroupInput
-            placeholder="Search GitHub username"
+            placeholder="Search GitHub username..."
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            onKeyDown={handleUsernameSearch}
           />
           {(username || hasSearchResults) && (
             <InputGroupAddon align="inline-end">
@@ -98,6 +104,17 @@ export function CommittersList() {
           <SortFilter value={sortBy} onChange={setSortBy} />
         </div>
       </div>
+
+      {/* Stats Summary */}
+      {!hasSearchResults && !loading && totalCount > 0 && (
+        <div className="flex items-center justify-between text-sm text-muted-foreground">
+          <span>
+            Showing {(currentPage - 1) * PER_PAGE + 1}-{Math.min(currentPage * PER_PAGE, totalCount)} of {totalCount} developers
+            {country && <> from <strong className="text-foreground">{country}</strong></>}
+          </span>
+          <span className="capitalize">Sorted by {sortBy}</span>
+        </div>
+      )}
 
       {/* Search Result Banner */}
       {hasSearchResults && (
@@ -120,10 +137,18 @@ export function CommittersList() {
       ) : displayCommitters.length > 0 ? (
         <CommittersTable committers={displayCommitters} />
       ) : (
-        <div className="text-center py-12 rounded-lg border bg-card">
-          <p className="text-muted-foreground">
-            {username ? "User not found." : "No developers found."}
-          </p>
+        <div className="flex flex-col items-center justify-center py-16 rounded-lg border bg-card gap-3">
+          {username ? (
+            <>
+              <UserX className="h-12 w-12 text-muted-foreground/50" />
+              <p className="text-muted-foreground">No users found for &quot;{username}&quot;</p>
+            </>
+          ) : (
+            <>
+              <Users className="h-12 w-12 text-muted-foreground/50" />
+              <p className="text-muted-foreground">No developers found</p>
+            </>
+          )}
         </div>
       )}
 

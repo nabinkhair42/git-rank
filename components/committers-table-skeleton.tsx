@@ -20,6 +20,7 @@ export function CommittersTableSkeleton({ count = 10 }: { count?: number }) {
             <TableHead className="font-semibold sticky left-14 bg-muted/50 z-10 min-w-[200px]">
               Name
             </TableHead>
+            <TableHead className="font-semibold hidden sm:table-cell">Location</TableHead>
             <TableHead className="text-right font-semibold">Followers</TableHead>
             <TableHead className="text-right font-semibold">Repos</TableHead>
             <TableHead className="text-right font-semibold">Contributions</TableHead>
@@ -39,6 +40,9 @@ export function CommittersTableSkeleton({ count = 10 }: { count?: number }) {
                     <Skeleton className="h-3 w-24" />
                   </div>
                 </div>
+              </TableCell>
+              <TableCell className="hidden sm:table-cell">
+                <Skeleton className="h-4 w-20" />
               </TableCell>
               <TableCell className="text-right">
                 <Skeleton className="h-4 w-16 ml-auto" />

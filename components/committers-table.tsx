@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/table"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import type { Committer } from "@/lib/types"
-import { ExternalLink } from "lucide-react"
+import { ExternalLink, MapPin } from "lucide-react"
 
 interface CommittersTableProps {
   committers: Committer[]
@@ -28,6 +28,7 @@ export function CommittersTable({ committers }: CommittersTableProps) {
             <TableHead className="font-semibold sticky left-14 z-10 min-w-50 bg-muted">
               Name
             </TableHead>
+            <TableHead className="font-semibold hidden sm:table-cell">Location</TableHead>
             <TableHead className="text-right font-semibold">Followers</TableHead>
             <TableHead className="text-right font-semibold">Repos</TableHead>
             <TableHead className="text-right font-semibold">Contributions</TableHead>
@@ -65,6 +66,16 @@ export function CommittersTable({ committers }: CommittersTableProps) {
                     </span>
                   </div>
                 </a>
+              </TableCell>
+              <TableCell className="hidden sm:table-cell">
+                {committer.location ? (
+                  <span className="flex items-center gap-1 text-muted-foreground text-sm">
+                    <MapPin className="h-3 w-3 shrink-0" />
+                    <span className="truncate max-w-32">{committer.location}</span>
+                  </span>
+                ) : (
+                  <span className="text-muted-foreground/50 text-sm">—</span>
+                )}
               </TableCell>
               <TableCell className="text-right">
                 <span className="tabular-nums">{committer.followers.toLocaleString()}</span>
